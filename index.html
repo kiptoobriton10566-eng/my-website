@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UrbanNest Furniture</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+header {
+    background: #1e1e1e;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Nav */
+nav {
+    background: #333;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+/* Section */
+.section {
+    padding: 20px;
+    text-align: center;
+}
+
+/* Product */
+.product {
+    display: inline-block;
+    width: 260px;
+    margin: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+}
+
+/* Button */
+.btn {
+    background: green;
+    color: white;
+    padding: 10px;
+    display: inline-block;
+    margin: 5px;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Form */
+input {
+    padding: 10px;
+    margin: 5px;
+    width: 80%;
+    max-width: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>UrbanNest Furniture</h1>
+<p>Modern Living Starts Here 🪑</p>
+</header>
+
+<nav>
+<a href="#products">Products</a>
+<a href="#admin">Add Product</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- PRODUCTS -->
+<section id="products" class="section">
+<h2>Our Products</h2>
+<div id="product-list"></div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="admin" class="section">
+<h2>Add New Product</h2>
+
+<input type="text" id="name" placeholder="Product Name"><br>
+<input type="text" id="price" placeholder="Price (e.g KSh 5000)"><br>
+<input type="text" id="image" placeholder="Image URL"><br>
+
+<button class="btn" onclick="addProduct()">Add Product</button>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+<h2>Contact</h2>
+<p>📞 254786712067</p>
+<p>📍 Toronto, Canada</p>
+
+<a class="btn" href="https://wa.me/254786712067">Chat on WhatsApp</a>
+</section>
+
+<script>
+// Load products
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+// Display products
+function displayProducts() {
+    let container = document.getElementById("product-list");
+    container.innerHTML = "";
+
+    products.forEach((p, index) => {
+        container.innerHTML += `
+        <div class="product">
+            <img src="${p.image}">
+            <h3>${p.name}</h3>
+            <p class="price">${p.price}</p>
+            <a class="btn" href="https://wa.me/254712345678?text=I want to order ${p.name}">Order</a>
+        </div>
+        `;
+    });
+}
+
+// Add product
+function addProduct() {
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+    let image = document.getElementById("image").value;
+
+    if(name && price && image) {
+        products.push({name, price, image});
+        localStorage.setItem("products", JSON.stringify(products));
+        displayProducts();
+
+        alert("Product Added!");
+    } else {
+        alert("Fill all fields!");
+    }
+}
+
+// Initialize
+displayProducts();
+</script>
+
+</body>
+</html>
